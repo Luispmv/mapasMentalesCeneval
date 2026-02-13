@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Conceptual - Ingeniería de Requerimientos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            font-size: 2em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .main-process {
+            background: #3498db;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .arrow-down {
+            text-align: center;
+            font-size: 2em;
+            color: #3498db;
+            margin: 10px 0;
+        }
+
+        .phases-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .phase {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            padding: 20px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .phase:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .phase h3 {
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .phase ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .phase li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+
+        .phase li:last-child {
+            border-bottom: none;
+        }
+
+        .phase li:before {
+            content: "▸ ";
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .support-phases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .support-phase {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 10px;
+            padding: 20px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .support-phase h3 {
+            background: rgba(255,255,255,0.2);
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1.1em;
+            text-transform: uppercase;
+        }
+
+        .support-phase ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .support-phase li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            line-height: 1.5;
+        }
+
+        .support-phase li:last-child {
+            border-bottom: none;
+        }
+
+        .support-phase li:before {
+            content: "✓ ";
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .note {
+            background: #fffbea;
+            border-left: 5px solid #f39c12;
+            padding: 15px;
+            margin-top: 30px;
+            border-radius: 5px;
+            font-style: italic;
+            color: #555;
+        }
+
+        .connector {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .connector-line {
+            height: 30px;
+            width: 3px;
+            background: #3498db;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .phases-container {
+                grid-template-columns: 1fr;
+            }
+
+            .support-phases {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Proceso de Ingeniería de Requerimientos (Pressman)</h1>
+
+        <div class="main-process">
+            PROCESO DE INGENIERÍA DE REQUERIMIENTOS
+        </div>
+
+        <div class="arrow-down">↓</div>
+
+        <div class="phases-container">
+            <div class="phase">
+                <h3>Concepción</h3>
+                <ul>
+                    <li>Entendimiento básico del problema</li>
+                    <li>Identificar personas que quieren solución</li>
+                    <li>Naturaleza de la solución deseada</li>
+                    <li>Eficacia de comunicación y colaboración</li>
+                </ul>
+            </div>
+
+            <div class="phase">
+                <h3>Indagación</h3>
+                <ul>
+                    <li>Preguntar a clientes y usuarios</li>
+                    <li>Objetivos del sistema o producto</li>
+                    <li>Qué se va a lograr</li>
+                    <li>Ajuste a necesidades del negocio</li>
+                    <li>Uso en operaciones cotidianas</li>
+                </ul>
+            </div>
+
+            <div class="phase">
+                <h3>Elaboración</h3>
+                <ul>
+                    <li>Expandir y refinar información</li>
+                    <li>Desarrollar modelo refinado</li>
+                    <li>Identificar aspectos de función</li>
+                    <li>Identificar comportamiento</li>
+                    <li>Identificar información</li>
+                </ul>
+            </div>
+
+            <div class="phase">
+                <h3>Negociación</h3>
+                <ul>
+                    <li>Priorizar requerimientos</li>
+                    <li>Ordenar según importancia</li>
+                    <li>Analizar conflictos</li>
+                    <li>Resolver incompatibilidades</li>
+                </ul>
+            </div>
+
+            <div class="phase">
+                <h3>Especificación</h3>
+                <ul>
+                    <li>Documento escrito</li>
+                    <li>Modelos gráficos</li>
+                    <li>Modelos matemáticos formales</li>
+                    <li>Escenarios de uso</li>
+                    <li>Prototipos</li>
+                    <li>Combinación de anteriores</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="connector">
+            <div class="connector-line"></div>
+            <div class="arrow-down">↓</div>
+        </div>
+
+        <div class="support-phases">
+            <div class="support-phase">
+                <h3>Validación</h3>
+                <ul>
+                    <li>Analizar la especificación</li>
+                    <li>Garantizar que no haya redundancias</li>
+                    <li>Detectar y corregir inconsistencias</li>
+                    <li>Verificar conformidad con estándares del proceso, proyecto y producto</li>
+                </ul>
+            </div>
+
+            <div class="support-phase">
+                <h3>Administración de Requerimientos</h3>
+                <ul>
+                    <li>Identificar requerimientos</li>
+                    <li>Controlar requerimientos</li>
+                    <li>Dar seguimiento a requerimientos</li>
+                    <li>Gestionar cambios</li>
+                    <li>Aplicar durante todo el desarrollo del proyecto</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="note">
+            <strong>Nota:</strong> Las fases de Validación y Administración de Requerimientos actúan de manera transversal y continua a lo largo de todo el proceso de ingeniería de requerimientos.
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Técnicas de Obtención (Elicitación) de Requerimientos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 2.4em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+            font-style: italic;
+        }
+
+        .main-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .techniques-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .technique-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            transition: all 0.4s ease;
+            border: 3px solid transparent;
+            position: relative;
+        }
+
+        .technique-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        .card-header {
+            padding: 25px 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+
+        .technique-card:hover .card-header::before {
+            right: -100%;
+        }
+
+        .card-icon {
+            font-size: 3.5em;
+            text-align: center;
+            margin-bottom: 10px;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .card-header h3 {
+            font-size: 1.5em;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-body {
+            padding: 25px;
+            background: white;
+            color: #34495e;
+        }
+
+        .card-body p {
+            line-height: 1.8;
+            font-size: 1.05em;
+            text-align: justify;
+        }
+
+        .card-tag {
+            display: inline-block;
+            background: rgba(0,0,0,0.1);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* Colores específicos para cada técnica */
+        .entrevistas .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .entrevistas:hover {
+            border-color: #667eea;
+        }
+        .entrevistas .card-tag {
+            background: rgba(102, 126, 234, 0.2);
+            color: #667eea;
+        }
+
+        .talleres .card-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .talleres:hover {
+            border-color: #f5576c;
+        }
+        .talleres .card-tag {
+            background: rgba(245, 87, 108, 0.2);
+            color: #f5576c;
+        }
+
+        .focus-groups .card-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .focus-groups:hover {
+            border-color: #00f2fe;
+        }
+        .focus-groups .card-tag {
+            background: rgba(0, 242, 254, 0.2);
+            color: #00a8cc;
+        }
+
+        .observaciones .card-header {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .observaciones:hover {
+            border-color: #43e97b;
+        }
+        .observaciones .card-tag {
+            background: rgba(67, 233, 123, 0.2);
+            color: #38f9d7;
+        }
+
+        .cuestionarios .card-header {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        .cuestionarios:hover {
+            border-color: #fa709a;
+        }
+        .cuestionarios .card-tag {
+            background: rgba(250, 112, 154, 0.2);
+            color: #fa709a;
+        }
+
+        .analisis-interfaz-sistema .card-header {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+        .analisis-interfaz-sistema:hover {
+            border-color: #30cfd0;
+        }
+        .analisis-interfaz-sistema .card-tag {
+            background: rgba(48, 207, 208, 0.2);
+            color: #30cfd0;
+        }
+
+        .analisis-interfaz-usuario .card-header {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #2c3e50;
+        }
+        .analisis-interfaz-usuario:hover {
+            border-color: #a8edea;
+        }
+        .analisis-interfaz-usuario .card-tag {
+            background: rgba(168, 237, 234, 0.4);
+            color: #2c3e50;
+        }
+
+        .analisis-documentacion .card-header {
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);
+        }
+        .analisis-documentacion:hover {
+            border-color: #ff9a56;
+        }
+        .analisis-documentacion .card-tag {
+            background: rgba(255, 154, 86, 0.2);
+            color: #ff6a88;
+        }
+
+        .summary-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .summary-section h3 {
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .summary-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .summary-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+        }
+
+        .summary-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .summary-text {
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .info-box {
+            background: #ecf0f1;
+            border-left: 5px solid #3498db;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 5px;
+            color: #2c3e50;
+        }
+
+        .info-box h4 {
+            color: #3498db;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .info-box p {
+            line-height: 1.7;
+            font-size: 1.05em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .techniques-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-icon {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Técnicas de Obtención de Requerimientos</h1>
+        <div class="subtitle">Métodos de Elicitación</div>
+
+        <div class="main-title">
+            📋 8 Técnicas Principales de Elicitación
+        </div>
+
+        <div class="techniques-grid">
+            <!-- Entrevistas -->
+            <div class="technique-card entrevistas">
+                <div class="card-header">
+                    <div class="card-icon">💬</div>
+                    <h3>Entrevistas</h3>
+                </div>
+                <div class="card-body">
+                    <p>
+                        Las entrevistas son una fuente tradicional de requerimientos ya que preguntamos 
+                        por las necesidades de software a los usuarios. Es una conversación directa y 
+                        personalizada que permite profundizar en las necesidades específicas.
+                    </p>
+                    <span class="card-tag">Técnica Tradicional</span>
+                </div>
+            </div>
+
+            <!-- Talleres -->
+            <div class="technique-card talleres">
+                <div class="card-header">
+                    <div class="card-icon">👥</div>
+                    <h3>Talleres</h3>
+                </div>
+                <div class="card-body">
+                    <p>
+                        Los talleres ayudan a que los interesados en el proyecto colaboren en definir 
+                        los requerimientos. Es una reunión estructurada donde un grupo cuidadosamente 
+                        seleccionado trabaja en conjunto para definir, crear, refinar y llegar a una 
+                        conclusión de requerimientos.
+                    </p>
+                    <span class="card-tag">Colaborativa</span>
+                </div>
+            </div>
+
+            <!-- Focus Groups -->
+            <div class="technique-card focus-groups">
+                <div class="card-header">
+                    <div class="card-icon">🎯</div>
+                    <h3>Focus Groups</h3>
+                </div>
+                <div class="card-body">
+                    <p>
+                        Grupo representativo de usuarios que ayuda a generar ideas sobre funcionalidades 
+                        de producto y requerimientos de calidad. Estas sesiones deben ser interactivas, 
+                        permitiendo a los usuarios expresar sus pensamientos. Son relevantes si estás 
+                        desarrollando un producto comercial y no tienes acceso al usuario final dentro 
+                        de la compañía.
+                    </p>
+                    <span class="card-tag">Productos Comerciales</span>
+                </div>
+            </div>
+
+            <!-- Observaciones -->
+            <div class="technique-card observaciones">
+                <div class="card-header">
+                    <div class="card-icon">👁️</div>
+                    <h3>Observaciones</h3>
+                </div>
+                <div class="card-body">
+                    <p>
+                        Las observaciones nos permiten ver cómo los usuarios realizan sus trabajos en 
+                        tiempo real. Aunque preguntarles puede ser contraproducente porque no se acuerdan 
+                        de todos los detalles, observar al usuario en un ambiente controlado permite 
+                        validar información e incluso encontrar nuevas incógnitas para futuras entrevistas.
+                    </p>
+                    <span class="card-tag">Validación In Situ</span>
+                </div>
+            </div>
+
+            <!-- Cuestionarios -->
+            <div class="technique-card cuestionarios">
+                <div class="card-header">
+                    <div class="card-icon">📝</div>
+                    <h3>Cuestionarios</h3>
+                </div>
+                <div class="card-body">
+                    <p>
+                        Los cuestionarios son fáciles de hacer y muy convenientes debido a su gran 
+                        alcance. Un cuestionario puede ser utilizado para detectar aquellas cosas que 
+                        no le gustan a los usuarios del producto, alcanzando a una gran cantidad de 
+                        personas de manera eficiente.
+                    </p>
+                    <span class="card-tag">Gran Alcance</span>
+                </div>
+            </div>
+
+            <!-- Análisis de Interfaz del Sistema -->
+            <div class="technique-card analisis-interfaz-sistema">
+                <div class="card-header">
+                    <div class="card-icon">🔗</div>
+                    <h3>Análisis de Interfaz del Sistema</h3>
+                </div>
+                <div class="card-body">
+                    <p>
+                        Consiste en examinar los sistemas externos con los que interactúa nuestro 
+                        sistema para descubrir qué funcionalidades y datos deben intercambiarse. 
+                        Permite identificar puntos de integración y requisitos de interoperabilidad.
+                    </p>
+                    <span class="card-tag">Integración</span>
+                </div>
+            </div>
+
+            <!-- Análisis de Interfaz de Usuario -->
+            <div class="technique-card analisis-interfaz-usuario">
+                <div class="card-header">
+                    <div class="card-icon">🖥️</div>
+                    <h3>Análisis de Interfaz de Usuario</h3>
+                </div>
+                <div class="card-body">
+                    <p>
+                        Consiste en analizar nuestro sistema en busca de requerimientos funcionales. 
+                        Se examinan las interfaces existentes o prototipos para identificar necesidades 
+                        de usabilidad, accesibilidad y funcionalidad desde la perspectiva de la 
+                        experiencia del usuario.
+                    </p>
+                    <span class="card-tag">UX/UI</span>
+                </div>
+            </div>
+
+            <!-- Análisis de Documentación -->
+            <div class="technique-card analisis-documentacion">
+                <div class="card-header">
+                    <div class="card-icon">📚</div>
+                    <h3>Análisis de Documentación</h3>
+                </div>
+                <div class="card-body">
+                    <p>
+                        Consiste en revisar la documentación existente para identificar funcionalidades, 
+                        reglas, restricciones y necesidades que el sistema debe cumplir. Incluye manuales, 
+                        políticas, regulaciones, especificaciones anteriores y cualquier documento relevante 
+                        del dominio.
+                    </p>
+                    <span class="card-tag">Fuentes Documentales</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-section">
+            <h3>🎯 Categorías de Técnicas</h3>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-icon">🗣️</div>
+                    <div class="summary-text">Técnicas Conversacionales</div>
+                    <p style="margin-top: 10px; font-size: 0.95em;">Entrevistas, Talleres, Focus Groups</p>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon">📊</div>
+                    <div class="summary-text">Técnicas Observacionales</div>
+                    <p style="margin-top: 10px; font-size: 0.95em;">Observaciones, Análisis de Interfaz</p>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon">📄</div>
+                    <div class="summary-text">Técnicas Documentales</div>
+                    <p style="margin-top: 10px; font-size: 0.95em;">Cuestionarios, Análisis de Documentación</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h4>💡 Recomendación</h4>
+            <p>
+                La elección de las técnicas de elicitación depende del contexto del proyecto, tipo de 
+                usuarios, disponibilidad de recursos y naturaleza del sistema. Lo ideal es combinar 
+                múltiples técnicas para obtener una visión completa y precisa de los requerimientos. 
+                Cada técnica tiene sus fortalezas y limitaciones, por lo que su uso complementario 
+                maximiza la calidad de la información recopilada.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

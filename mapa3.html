@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taxonomía de los Requerimientos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #fc466b 0%, #3f5efb 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2.3em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .definition {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.15em;
+            line-height: 1.8;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .definition strong {
+            color: #ffd700;
+        }
+
+        .why-section {
+            background: #e74c3c;
+            color: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .why-section h2 {
+            text-align: center;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .why-content {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .why-content p {
+            font-size: 1.1em;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .benefit-text {
+            font-size: 1.1em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .classification-title {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 40px 0 30px 0;
+            font-size: 1.6em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .requirement-card {
+            background: white;
+            border-radius: 12px;
+            padding: 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            border: 3px solid transparent;
+        }
+
+        .requirement-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+        }
+
+        .card-header {
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .card-header h3 {
+            font-size: 1.4em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .card-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .card-body {
+            padding: 25px;
+            background: white;
+            color: #2c3e50;
+        }
+
+        .card-body p {
+            line-height: 1.7;
+            font-size: 1.05em;
+            margin-bottom: 15px;
+        }
+
+        .card-body ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card-body li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .card-body li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        /* Colores específicos para cada tipo */
+        .functional .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .functional .card-body li:before {
+            color: #667eea;
+        }
+
+        .functional:hover {
+            border-color: #667eea;
+        }
+
+        .non-functional .card-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .non-functional .card-body li:before {
+            color: #f5576c;
+        }
+
+        .non-functional:hover {
+            border-color: #f5576c;
+        }
+
+        .domain .card-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .domain .card-body li:before {
+            color: #00f2fe;
+        }
+
+        .domain:hover {
+            border-color: #00f2fe;
+        }
+
+        .user .card-header {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .user .card-body li:before {
+            color: #43e97b;
+        }
+
+        .user:hover {
+            border-color: #43e97b;
+        }
+
+        .system .card-header {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .system .card-body li:before {
+            color: #fa709a;
+        }
+
+        .system:hover {
+            border-color: #fa709a;
+        }
+
+        .summary {
+            background: #ecf0f1;
+            border-left: 5px solid #3498db;
+            padding: 25px;
+            margin-top: 40px;
+            border-radius: 8px;
+            color: #2c3e50;
+        }
+
+        .summary h3 {
+            color: #3498db;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .summary p {
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.7em;
+            }
+
+            .definition {
+                font-size: 1em;
+                padding: 20px;
+            }
+
+            .requirements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Taxonomía de los Requerimientos</h1>
+
+        <div class="definition">
+            Cuando hablamos de <strong>taxonomía de los requerimientos</strong> nos referimos a la 
+            <strong>clasificación estructurada de los requisitos de software</strong> en categorías 
+            organizadas para <strong>entenderlos, gestionarlos y analizarlos mejor.</strong>
+        </div>
+
+        <div class="why-section">
+            <h2>❓ ¿Por qué existe una taxonomía?</h2>
+            <div class="why-content">
+                <p>Cuando tenemos un proyecto real, la taxonomía nos ayuda a clasificar los requerimientos:</p>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">📋</div>
+                        <div class="benefit-text">Organizándolos</div>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🔍</div>
+                        <div class="benefit-text">Analizándolos</div>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">📍</div>
+                        <div class="benefit-text">Rastreándolos</div>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">✅</div>
+                        <div class="benefit-text">Validándolos</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="classification-title">
+            🗂️ Clasificación de Tipos de Requerimientos
+        </div>
+
+        <div class="requirements-grid">
+            <div class="requirement-card functional">
+                <div class="card-header">
+                    <div class="card-icon">⚙️</div>
+                    <h3>Requerimientos Funcionales</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Describen lo que el sistema debe hacer.</strong> Son las funciones, servicios y capacidades específicas que el software debe proporcionar.</p>
+                    <ul>
+                        <li>Funciones del sistema</li>
+                        <li>Servicios que ofrece</li>
+                        <li>Comportamiento ante entradas</li>
+                        <li>Reacciones ante situaciones</li>
+                        <li>Procesos de negocio</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="requirement-card non-functional">
+                <div class="card-header">
+                    <div class="card-icon">🎯</div>
+                    <h3>Requerimientos No Funcionales</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Describen cómo debe ser el sistema.</strong> Son restricciones y cualidades que afectan el comportamiento y características del sistema.</p>
+                    <ul>
+                        <li>Rendimiento y velocidad</li>
+                        <li>Seguridad y privacidad</li>
+                        <li>Usabilidad y accesibilidad</li>
+                        <li>Confiabilidad y disponibilidad</li>
+                        <li>Escalabilidad y mantenibilidad</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="requirement-card domain">
+                <div class="card-header">
+                    <div class="card-icon">🏢</div>
+                    <h3>Requerimientos de Dominio</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Provienen del dominio de aplicación del sistema.</strong> Reflejan características propias del área o industria donde se utilizará el software.</p>
+                    <ul>
+                        <li>Reglas de negocio específicas</li>
+                        <li>Regulaciones de la industria</li>
+                        <li>Estándares del sector</li>
+                        <li>Terminología especializada</li>
+                        <li>Procesos particulares del dominio</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="requirement-card user">
+                <div class="card-header">
+                    <div class="card-icon">👤</div>
+                    <h3>Requerimientos de Usuario</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Escritos en lenguaje natural para usuarios finales.</strong> Describen lo que los usuarios esperan que el sistema haga desde su perspectiva.</p>
+                    <ul>
+                        <li>Alto nivel de abstracción</li>
+                        <li>Lenguaje no técnico</li>
+                        <li>Enfocado en necesidades del usuario</li>
+                        <li>Fácil de entender por stakeholders</li>
+                        <li>Orientado a objetivos del usuario</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="requirement-card system">
+                <div class="card-header">
+                    <div class="card-icon">💻</div>
+                    <h3>Requerimientos de Sistema</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Versión técnica y detallada de los requerimientos.</strong> Especificaciones precisas para desarrolladores, arquitectos y testers.</p>
+                    <ul>
+                        <li>Bajo nivel de abstracción</li>

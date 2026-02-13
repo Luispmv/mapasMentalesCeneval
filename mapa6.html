@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciclo de Vida del Software</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #134e5e 0%, #71b280 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2.6em;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .intro-text {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+            font-style: italic;
+        }
+
+        .model-section {
+            margin-bottom: 50px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .model-section:hover {
+            box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+            transform: translateY(-5px);
+        }
+
+        .model-header {
+            padding: 30px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .model-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: skewY(-3deg);
+            transform-origin: top left;
+        }
+
+        .model-icon {
+            font-size: 4em;
+            text-align: center;
+            margin-bottom: 15px;
+            filter: drop-shadow(3px 3px 6px rgba(0,0,0,0.3));
+            position: relative;
+            z-index: 1;
+        }
+
+        .model-title {
+            font-size: 2em;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .model-subtitle {
+            text-align: center;
+            font-size: 1.1em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .model-body {
+            padding: 35px;
+            background: white;
+        }
+
+        .use-case-box {
+            background: #f8f9fa;
+            border-left: 5px solid;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+        }
+
+        .use-case-box h3 {
+            margin-bottom: 12px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .use-case-box p {
+            line-height: 1.8;
+            font-size: 1.05em;
+            color: #34495e;
+        }
+
+        .phases-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .phase-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .phase-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .phase-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .phase-number {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-weight: bold;
+            font-size: 1.3em;
+            color: #2c3e50;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .phase-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .phase-description {
+            font-size: 0.95em;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* V Model Specific Styles */
+        .v-model-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .v-model-left,
+        .v-model-right {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .v-model-center {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3em;
+            color: #e74c3c;
+            z-index: 10;
+            background: white;
+            padding: 20px;
+            border-radius: 50%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .v-phase {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .v-phase:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .v-phase h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        /* Process Flow Styles */
+        .process-flow {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .flow-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .flow-step:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .step-icon {
+            min-width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.3em;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+
+        .step-description {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .arrow-flow {
+            text-align: center;
+            font-size: 2em;
+            color: #e74c3c;
+            margin: 10px 0;
+        }
+
+        /* Color schemes for different models */
+        .cascada .model-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .cascada .use-case-box {
+            border-left-color: #667eea;
+        }
+
+        .cascada .phase-card::before {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .modelo-v .model-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .modelo-v .use-case-box {
+            border-left-color: #f5576c;
+        }
+
+        .modelo-v .v-phase {
+            border-left: 4px solid #f5576c;
+        }
+
+        .incremental .model-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .incremental .use-case-box {
+            border-left-color: #00f2fe;
+        }
+
+        .incremental .step-icon {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .evolutivo .model-header {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .evolutivo .use-case-box {
+            border-left-color: #43e97b;
+        }
+
+        .evolutivo .step-icon {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .comparison-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 40px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .comparison-box h3 {
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .comparison-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .comparison-item h4 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .comparison-item p {
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .phases-container {
+                grid-template-columns: 1fr;
+            }
+
+            .v-model-container {
+                grid-template-columns: 1fr;
+            }
+
+            .v-model-center {
+                position: static;
+                transform: none;
+                margin: 20px auto;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Ciclo de Vida del Software</h1>
+        <div class="intro-text">Modelos de Desarrollo de Software</div>
+
+        <!-- MODELO EN CASCADA -->
+        <div class="model-section cascada">
+            <div class="model-header">
+                <div class="model-icon">💧</div>
+                <div class="model-title">Modelo en Cascada</div>
+                <div class="model-subtitle">Waterfall Model - Enfoque Secuencial</div>
+            </div>
+            <div class="model-body">
+                <div class="use-case-box">
+                    <h3>📌 Caso de Uso</h3>
+                    <p>
+                        El modelo en cascada es ideal cuando <strong>los requerimientos han sido bien establecidos</strong> 
+                        y los pasos desde la comunicación hasta el despliegue fluyen de manera <strong>lineal</strong>. 
+                        Es perfecto para proyectos con requisitos estables y bien definidos desde el inicio.
+                    </p>
+                </div>
+
+                <h3 style="margin-bottom: 20px; color: #2c3e50; text-align: center; font-size: 1.4em;">
+                    Fases del Modelo en Cascada
+                </h3>
+
+                <div class="phases-container">
+                    <div class="phase-card">
+                        <div class="phase-number">1</div>
+                        <div class="phase-title">Comunicación</div>
+                        <div class="phase-description">
+                            Inicio del proyecto y recopilación de requerimientos del cliente
+                        </div>
+                    </div>
+
+                    <div class="phase-card">
+                        <div class="phase-number">2</div>
+                        <div class="phase-title">Planeación</div>
+                        <div class="phase-description">
+                            Estimación de recursos, creación de tareas y cronogramas
+                        </div>
+                    </div>
+
+                    <div class="phase-card">
+                        <div class="phase-number">3</div>
+                        <div class="phase-title">Modelado</div>
+                        <div class="phase-description">
+                            Análisis de requerimientos y diseño de la arquitectura
+                        </div>
+                    </div>
+
+                    <div class="phase-card">
+                        <div class="phase-number">4</div>
+                        <div class="phase-title">Construcción</div>
+                        <div class="phase-description">
+                            Desarrollo del código y pruebas del sistema
+                        </div>
+                    </div>
+
+                    <div class="phase-card">
+                        <div class="phase-number">5</div>
+                        <div class="phase-title">Despliegue</div>
+                        <div class="phase-description">
+                            Entrega del producto final al cliente
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODELO EN V -->
+        <div class="model-section modelo-v">
+            <div class="model-header">
+                <div class="model-icon">✓</div>
+                <div class="model-title">Modelo en V</div>
+                <div class="model-subtitle">V-Model - Verificación y Validación</div>
+            </div>
+            <div class="model-body">
+                <div class="use-case-box">
+                    <h3>📌 Característica Principal</h3>
+                    <p>
+                        El Modelo en V es una extensión del modelo en cascada que <strong>enfatiza la verificación 
+                        y validación</strong> en cada fase del desarrollo. Cada etapa de desarrollo tiene una 
+                        correspondiente etapa de prueba.
+                    </p>
+                </div>
+
+                <h3 style="margin-bottom: 20px; color: #2c3e50; text-align: center; font-size: 1.4em;">
+                    Estructura del Modelo en V
+                </h3>
+
+                <div class="v-model-container">
+                    <div class="v-model-left">
+                        <div class="v-phase">
+                            <h4>1. Modelado de los Requerimientos</h4>
+                            <p>Definición detallada de lo que el sistema debe hacer</p>
+                        </div>
+                        <div class="v-phase">
+                            <h4>2. Diseño de la Arquitectura</h4>
+                            <p>Estructura general del sistema y componentes principales</p>
+                        </div>
+                        <div class="v-phase">
+                            <h4>3. Diseño de los Componentes</h4>
+                            <p>Diseño detallado de cada módulo individual</p>
+                        </div>
+                    </div>
+
+                    <div class="v-model-center">⚙️</div>
+
+                    <div class="v-model-right">
+                        <div class="v-phase">
+                            <h4>Pruebas de Aceptación</h4>
+                            <p>Validación contra requerimientos del usuario</p>
+                        </div>
+                        <div class="v-phase">
+                            <h4>Pruebas de Sistema</h4>
+                            <p>Verificación de la arquitectura completa</p>
+                        </div>
+                        <div class="v-phase">
+                            <h4>Pruebas de Integración</h4>
+                            <p>Validación de componentes individuales</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+                    <h4 style="margin-bottom: 10px; color: #2c3e50;">4. Generación de Código</h4>
+                    <p style="color: #555;">Implementación y codificación del sistema (Base del modelo V)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODELO INCREMENTAL -->
+        <div class="model-section incremental">
+            <div class="model-header">
+                <div class="model-icon">📊</div>
+                <div class="model-title">Modelo Incremental</div>
+                <div class="model-subtitle">Desarrollo por Incrementos Funcionales</div>
+            </div>
+            <div class="model-body">
+                <div class="use-case-box">
+                    <h3>📌 Concepto</h3>
+                    <p>
+                        El modelo incremental es un enfoque de desarrollo donde <strong>el sistema se construye y 
+                        entrega en partes funcionales sucesivas</strong> llamadas incrementos. Cada incremento 
+                        agrega nuevas capacidades al producto hasta completar la versión final.
+                    </p>
+                </div>
+
+                <h3 style="margin-bottom: 20px; color: #2c3e50; text-align: center; font-size: 1.4em;">
+                    Flujo del Proceso Incremental
+                </h3>
+
+                <div class="process-flow">
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="step-icon">1</div>
+                            <div class="step-content">
+                                <div class="step-title">Se entrega una versión funcional temprana</div>
+                                <div class="step-description">
+                                    Primera entrega con funcionalidades básicas pero operativas
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="arrow-flow">↓</div>
+
+                        <div class="flow-step">
+                            <div class="step-icon">2</div>
+                            <div class="step-content">
+                                <div class="step-title">El usuario la prueba</div>
+                                <div class="step-description">
+                                    Evaluación en condiciones reales de uso
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="arrow-flow">↓</div>
+
+                        <div class="flow-step">
+                            <div class="step-icon">3</div>
+                            <div class="step-content">
+                                <div class="step-title">Se mejora</div>
+                                <div class="step-description">
+                                    Corrección de errores y optimización
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="arrow-flow">↓</div>
+
+                        <div class="flow-step">
+                            <div class="step-icon">4</div>
+                            <div class="step-content">
+                                <div class="step-title">Se agregan funciones</div>
+                                <div class="step-description">
+                                    Nuevo incremento con características adicionales
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="arrow-flow">↓</div>
+
+                        <div class="flow-step">
+                            <div class="step-icon">🔄</div>
+                            <div class="step-content">
+                                <div class="step-title">Se repite el ciclo</div>
+                                <div class="step-description">
+                                    El proceso continúa hasta completar todas las funcionalidades
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODELO EVOLUTIVO -->
+        <div class="model-section evolutivo">
+            <div class="model-header">
+                <div class="model-icon">🌱</div>
+                <div class="model-title">Modelo Evolutivo</div>
+                <div class="model-subtitle">Desarrollo mediante Evolución Continua</div>
+            </div>
+            <div class="model-body">
+                <div class="use-case-box">
+                    <h3>📌 Concepto</h3>
+                    <p>
+                        En este modelo, <strong>el sistema se construye gradualmente mediante versiones sucesivas</strong>, 
+                        refinándose en cada iteración hasta alcanzar el producto final. Es ideal cuando los requerimientos 
+                        no están completamente definidos al inicio.
+                    </p>
+                </div>
+
+                <h3 style="margin-bottom: 20px; color: #2c3e50; text-align: center; font-size: 1.4em;">
+                    Ciclo Evolutivo del Desarrollo
+                </h3>
+
+                <div class="process-flow">
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="step-icon">1</div>
+                            <div class="step-content">
+                                <div class="step-title">Se crea una versión inicial simple</div>
+                                <div class="step-description">
+                                    Prototipo o MVP (Producto Mínimo Viable) con funcionalidad básica
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="arrow-flow">↓</div>
+
+                        <div class="flow-step">
+                            <div class="step-icon">2</div>
+                            <div class="step-content">
+                                <div class="step-title">El usuario la prueba</div>
+                                <div class="step-description">
+                                    Interacción real con el sistema en desarrollo
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="arrow-flow">↓</div>
+
+                        <div class="flow-step">
+                            <div class="step-icon">3</div>
+                            <div class="step-content">
+                                <div class="step-title">Se obtiene retroalimentación</div>
+                                <div class="step-description">
+                                    Recopilación de comentarios, sugerencias y necesidades del usuario
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="arrow-flow">↓</div>
+
+                        <div class="flow-step">
+                            <div class="step-icon">4</div>
+                            <div class="step-content">
+                                <div class="step-title">Se mejora el sistema</div>
+                                <div class="step-description">
+                                    Refinamiento basado en la retroalimentación recibida
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="arrow-flow">↓</div>
+
+                        <div class="flow-step">
+                            <div class="step-icon">5</div>
+                            <div class="step-content">
+                                <div class="step-title">Se libera nueva versión</div>
+                                <div class="step-description">
+                                    Entrega de versión mejorada y refinada
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="arrow-flow">↓</div>
+
+                        <div class="flow-step">
+                            <div class="step-icon">🔄</div>
+                            <div class="step-content">
+                                <div class="step-title">El ciclo se repite</div>
+                                <div class="step-description">
+                                    Iteración continua hasta alcanzar el producto final deseado
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMPARACIÓN -->
+        <div class="comparison-box">
+            <h3>🔍 Comparación de Modelos</h3>
+            <div class="comparison-grid">
+                <div class="comparison-item">
+                    <h4>Cascada</h4>
+                    <p>Secuencial y rígido. Mejor para proyectos con requerimientos estables y bien definidos.</p>
+                </div>
+                <div class="comparison-item">
+                    <h4>Modelo V</h4>
+                    <p>Enfatiza pruebas. Cada fase tiene su validación correspondiente.</p>
+                </div>
+                <div class="comparison-item">
+                    <h4>Incremental</h4>
+                    <p>Entregas por partes. Valor temprano al cliente con mejoras sucesivas.</p>
+                </div>
+                <div class="comparison-item">
+                    <h4>Evolutivo</h4>
+                    <p>Refinamiento continuo. Ideal cuando los requerimientos no están claros inicialmente.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

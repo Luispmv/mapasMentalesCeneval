@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapas Conceptuales - Ingeniería de Software</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 2.5em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 50px;
+            font-size: 1.2em;
+            font-style: italic;
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .btn-mapa {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 25px 30px;
+            text-decoration: none;
+            color: white;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-mapa::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .btn-mapa:hover::before {
+            left: 100%;
+        }
+
+        .btn-mapa:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .btn-icon {
+            min-width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .btn-content {
+            flex: 1;
+        }
+
+        .btn-number {
+            font-size: 0.85em;
+            opacity: 0.9;
+            font-weight: bold;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .btn-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+
+        /* Colores específicos para cada botón */
+        .btn-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .btn-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .btn-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .btn-4 {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .btn-5 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .btn-6 {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        .btn-7 {
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);
+        }
+
+        .footer-info {
+            text-align: center;
+            color: #7f8c8d;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #ecf0f1;
+        }
+
+        .footer-info p {
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        .arrow-icon {
+            font-size: 1.5em;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .btn-mapa:hover .arrow-icon {
+            transform: translateX(10px);
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            .buttons-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-title {
+                font-size: 1.05em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Mapas Conceptuales</h1>
+        <div class="subtitle">Ingeniería de Software - Primer Parcial</div>
+
+        <div class="buttons-grid">
+            <a href="mapa1.html" class="btn-mapa btn-1">
+                <div class="btn-icon">🔄</div>
+                <div class="btn-content">
+                    <div class="btn-number">MAPA #1</div>
+                    <div class="btn-title">El Proceso de Ingeniería de Requerimientos (Pressman)</div>
+                </div>
+                <div class="arrow-icon">→</div>
+            </a>
+
+            <a href="mapa2.html" class="btn-mapa btn-2">
+                <div class="btn-icon">🔁</div>
+                <div class="btn-content">
+                    <div class="btn-number">MAPA #2</div>
+                    <div class="btn-title">El Ciclo de Vida de los Requerimientos</div>
+                </div>
+                <div class="arrow-icon">→</div>
+            </a>
+
+            <a href="mapa3.html" class="btn-mapa btn-3">
+                <div class="btn-icon">📊</div>
+                <div class="btn-content">
+                    <div class="btn-number">MAPA #3</div>
+                    <div class="btn-title">Taxonomía de los Requerimientos</div>
+                </div>
+                <div class="arrow-icon">→</div>
+            </a>
+
+            <a href="mapa4.html" class="btn-mapa btn-4">
+                <div class="btn-icon">🔍</div>
+                <div class="btn-content">
+                    <div class="btn-number">MAPA #4</div>
+                    <div class="btn-title">Técnicas de Obtención (Elicitación)</div>
+                </div>
+                <div class="arrow-icon">→</div>
+            </a>
+
+            <a href="mapa5.html" class="btn-mapa btn-5">
+                <div class="btn-icon">📐</div>
+                <div class="btn-content">
+                    <div class="btn-number">MAPA #5</div>
+                    <div class="btn-title">El Modelo de Análisis (Tarea de Elaboración)</div>
+                </div>
+                <div class="arrow-icon">→</div>
+            </a>
+
+            <a href="mapa6.html" class="btn-mapa btn-6">
+                <div class="btn-icon">🔄</div>
+                <div class="btn-content">
+                    <div class="btn-number">MAPA #6</div>
+                    <div class="btn-title">Ciclo de Vida del Software – Modelos</div>
+                </div>
+                <div class="arrow-icon">→</div>
+            </a>
+
+            <a href="mapa7.html" class="btn-mapa btn-7">
+                <div class="btn-icon">🏛️</div>
+                <div class="btn-content">
+                    <div class="btn-number">MAPA #7</div>
+                    <div class="btn-title">Modelo 4+1 Vistas (Kruchten)</div>
+                </div>
+                <div class="arrow-icon">→</div>
+            </a>
+        </div>
+
+        <div class="footer-info">
+            <p><strong>📖 Colección completa de mapas conceptuales</strong></p>
+            <p>Material de estudio para el primer parcial de Ingeniería de Software</p>
+        </div>
+    </div>
+</body>
+</html>

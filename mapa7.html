@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo 4+1 Vistas de Kruchten</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #2d3561 0%, #c05c7e 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.6em;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .author {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 1.3em;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .intro-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-box::before {
+            content: '🏛️';
+            position: absolute;
+            font-size: 12em;
+            opacity: 0.08;
+            right: -30px;
+            top: -30px;
+            transform: rotate(-15deg);
+        }
+
+        .intro-box h2 {
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .intro-box p {
+            font-size: 1.15em;
+            line-height: 1.9;
+            text-align: justify;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 15px;
+        }
+
+        .intro-box strong {
+            color: #ffd700;
+        }
+
+        .model-structure {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .model-structure h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .model-structure p {
+            font-size: 1.1em;
+            line-height: 1.7;
+        }
+
+        /* Central Hub Design */
+        .views-hub {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+            position: relative;
+            padding: 20px;
+        }
+
+        .center-view {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        .center-circle {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 5px solid white;
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            }
+        }
+
+        .center-circle .icon {
+            font-size: 3em;
+            margin-bottom: 5px;
+        }
+
+        .center-circle .number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .center-circle .label {
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .view-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            transition: all 0.4s ease;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .view-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+        }
+
+        .view-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .view-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .view-icon {
+            min-width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .view-title {
+            flex: 1;
+        }
+
+        .view-title h3 {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .view-number {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            font-weight: bold;
+        }
+
+        .view-description {
+            color: #34495e;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        .view-features {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .view-features h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .view-features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .view-features li {
+            padding: 8px 0 8px 25px;
+            position: relative;
+            line-height: 1.5;
+            font-size: 0.95em;
+            color: #555;
+        }
+
+        .view-features li:before {
+            content: "●";
+            position: absolute;
+            left: 10px;
+            font-weight: bold;
+        }
+
+        /* Color schemes for each view */
+        .logica::before {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+        .logica:hover {
+            border-color: #667eea;
+        }
+        .logica .view-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .logica .view-features li:before {
+            color: #667eea;
+        }
+
+        .proceso::before {
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+        }
+        .proceso:hover {
+            border-color: #f5576c;
+        }
+        .proceso .view-icon {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .proceso .view-features li:before {
+            color: #f5576c;
+        }
+
+        .desarrollo::before {
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .desarrollo:hover {
+            border-color: #00f2fe;
+        }
+        .desarrollo .view-icon {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .desarrollo .view-features li:before {
+            color: #00f2fe;
+        }
+
+        .fisica::before {
+            background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .fisica:hover {
+            border-color: #43e97b;
+        }
+        .fisica .view-icon {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .fisica .view-features li:before {
+            color: #43e97b;
+        }
+
+        /* Special +1 View Section */
+        .plus-one-section {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 12px;
+            margin-top: 40px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plus-one-section::before {
+            content: '+1';
+            position: absolute;
+            font-size: 15em;
+            opacity: 0.1;
+            right: -30px;
+            bottom: -50px;
+            font-weight: bold;
+        }
+
+        .plus-one-section h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1;
+        }
+
+        .plus-one-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .plus-one-content p {
+            font-size: 1.15em;
+            line-height: 1.9;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .plus-one-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .plus-feature {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .plus-feature:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .plus-feature-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .plus-feature-text {
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        .conclusion-box {
+            background: #ecf0f1;
+            border-left: 5px solid #3498db;
+            padding: 25px;
+            margin-top: 40px;
+            border-radius: 8px;
+            color: #2c3e50;
+        }
+
+        .conclusion-box h4 {
+            color: #3498db;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .conclusion-box p {
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        .stakeholders-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .stakeholders-box h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .stakeholders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stakeholder-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stakeholder-icon {
+            font-size: 2em;
+            margin-bottom: 8px;
+        }
+
+        .stakeholder-text {
+            font-size: 1em;
+            font-weight: bold;
+        }
+
+        @media (max-width: 1024px) {
+            .views-hub {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .center-view {
+                position: static;
+                transform: none;
+                margin: 20px auto;
+                width: fit-content;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .center-circle {
+                width: 150px;
+                height: 150px;
+            }
+
+            .plus-one-features {
+                grid-template-columns: 1fr;
+            }
+
+            .stakeholders-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏛️ Modelo 4+1 Vistas</h1>
+        <div class="author">(Philippe Kruchten)</div>
+
+        <div class="intro-box">
+            <h2>¿Qué es el Modelo 4+1 Vistas?</h2>
+            <p>
+                El Modelo 4+1 Vistas es un <strong>enfoque arquitectónico</strong> que nos ayuda a 
+                <strong>documentar un sistema de software complejo</strong> usando <strong>varias 
+                perspectivas o vistas</strong>, diseñadas para diferentes stakeholders como usuarios 
+                finales, desarrolladores, ingenieros de sistemas y gerentes de proyecto.
+            </p>
+            <p>
+                <strong>Kruchten propone organizar la descripción de la arquitectura en cinco vistas</strong>, 
+                cada una enfocada en diferentes aspectos del sistema, proporcionando una visión completa 
+                y multidimensional de la arquitectura de software.
+            </p>
+        </div>
+
+        <div class="stakeholders-box">
+            <h3>👥 Perspectivas para Diferentes Stakeholders</h3>
+            <div class="stakeholders-grid">
+                <div class="stakeholder-item">
+                    <div class="stakeholder-icon">👤</div>
+                    <div class="stakeholder-text">Usuarios Finales</div>
+                </div>
+                <div class="stakeholder-item">
+                    <div class="stakeholder-icon">💻</div>
+                    <div class="stakeholder-text">Desarrolladores</div>
+                </div>
+                <div class="stakeholder-item">
+                    <div class="stakeholder-icon">🔧</div>
+                    <div class="stakeholder-text">Ingenieros de Sistemas</div>
+                </div>
+                <div class="stakeholder-item">
+                    <div class="stakeholder-icon">📊</div>
+                    <div class="stakeholder-text">Gerentes de Proyecto</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="model-structure">
+            <h3>🎯 Estructura del Modelo</h3>
+            <p>Cinco vistas complementarias que juntas proporcionan una descripción arquitectónica completa</p>
+        </div>
+
+        <div class="views-hub">
+            <!-- Vista Lógica -->
+            <div class="view-card logica">
+                <div class="view-header">
+                    <div class="view-icon">🧠</div>
+                    <div class="view-title">
+                        <h3>Vista Lógica</h3>
+                        <div class="view-number">Vista #1</div>
+                    </div>
+                </div>
+                <div class="view-description">
+                    Describe la <strong>funcionalidad que el sistema ofrece a los usuarios</strong>. 
+                    Se centra en las clases, entidades y relaciones clave del sistema.
+                </div>
+                <div class="view-features">
+                    <h4>📋 Características</h4>
+                    <ul>
+                        <li>Enfoque en requerimientos funcionales</li>
+                        <li>Diagramas de clases UML</li>
+                        <li>Diagramas de estado</li>
+                        <li>Modelos de entidades y relaciones</li>
+                        <li>Abstracción de funcionalidad</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Vista de Proceso -->
+            <div class="view-card proceso">
+                <div class="view-header">
+                    <div class="view-icon">⚡</div>
+                    <div class="view-title">
+                        <h3>Vista de Proceso</h3>
+                        <div class="view-number">Vista #2</div>
+                    </div>
+                </div>
+                <div class="view-description">
+                    Muestra el <strong>comportamiento dinámico del sistema en ejecución</strong>. 
+                    Enfoca aspectos como concurrencia, comunicación entre procesos y performance.
+                </div>
+                <div class="view-features">
+                    <h4>📋 Características</h4>
+                    <ul>
+                        <li>Diagramas de secuencia</li>
+                        <li>Diagramas de actividad</li>
+                        <li>Gestión de concurrencia</li>
+                        <li>Comunicación entre procesos</li>
+                        <li>Comportamiento en tiempo real</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Vista de Desarrollo -->
+            <div class="view-card desarrollo">
+                <div class="view-header">
+                    <div class="view-icon">👨‍💻</div>
+                    <div class="view-title">
+                        <h3>Vista de Desarrollo</h3>
+                        <div class="view-number">Vista #3</div>
+                    </div>
+                </div>
+                <div class="view-description">
+                    Se ve desde la <strong>óptica del programador y del equipo de desarrollo</strong>. 
+                    Describe la organización del código, módulos, componentes y paquetes.
+                </div>
+                <div class="view-features">
+                    <h4>📋 Características</h4>
+                    <ul>
+                        <li>Diagramas de componentes</li>
+                        <li>Diagramas de paquetes</li>
+                        <li>Organización del código fuente</li>
+                        <li>Gestión de desarrollo</li>
+                        <li>Estrategias de mantenimiento</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Vista Física -->
+            <div class="view-card fisica">
+                <div class="view-header">
+                    <div class="view-icon">🖥️</div>
+                    <div class="view-title">
+                        <h3>Vista Física</h3>
+                        <div class="view-number">Vista #4</div>
+                    </div>
+                </div>
+                <div class="view-description">
+                    Describe <strong>cómo se despliega el software sobre la infraestructura real</strong>. 
+                    Incluye nodos físicos, redes y cómo interactúan las piezas del sistema.
+                </div>
+                <div class="view-features">
+                    <h4>📋 Características</h4>
+                    <ul>
+                        <li>Diagramas de despliegue</li>
+                        <li>Topología de red</li>
+                        <li>Hardware y servidores</li>
+                        <li>Distribución física</li>
+                        <li>Clave para infraestructura y operaciones</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Centro: Vista de Escenarios -->
+            <div class="center-view">
+                <div class="center-circle">
+                    <div class="icon">🎬</div>
+                    <div class="number">+1</div>
+                    <div class="label">Escenarios</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Especial +1 -->
+        <div class="plus-one-section">
+            <h3>🎬 Vista de Escenarios: La Vista +1</h3>
+            <div class="plus-one-content">
+                <p>
+                    Esta es la <strong>vista adicional (+1)</strong> que consiste en un <strong>conjunto de 
+                    casos de uso o escenarios</strong> que <strong>unen las otras cuatro vistas</strong>. 
+                    Sirve como elemento integrador y validador de toda la arquitectura.
+                </p>
+                <p>
+                    <strong>Su función principal:</strong> Validar y demostrar que la arquitectura satisface 
+                    requisitos reales mediante ejemplos de interacción real entre componentes, verificando 
+                    la consistencia del sistema completo.
+                </p>
+
+                <div class="plus-one-features">
+                    <div class="plus-feature">
+                        <div class="plus-feature-icon">🔗</div>
+                        <div class="plus-feature-text">
+                            <strong>Coordina</strong><br>
+                            Une y conecta las 4 vistas principales
+                        </div>
+                    </div>
+                    <div class="plus-feature">
+                        <div class="plus-feature-icon">✅</div>
+                        <div class="plus-feature-text">
+                            <strong>Valida</strong><br>
+                            Verifica que la arquitectura funcione
+                        </div>
+                    </div>
+                    <div class="plus-feature">
+                        <div class="plus-feature-icon">📖</div>
+                        <div class="plus-feature-text">
+                            <strong>Ejemplifica</strong><br>
+                            Usa casos de uso reales del sistema
+                        </div>
+                    </div>
+                    <div class="plus-feature">
+                        <div class="plus-feature-icon">🔄</div>
+                        <div class="plus-feature-text">
+                            <strong>Integra</strong><br>
+                            Conecta perspectivas estáticas y dinámicas
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h4>💡 Conclusión Clave</h4>
+            <p>
+                El Modelo 4+1 Vistas de Kruchten es una <strong>metodología integral</strong> para documentar 
+                arquitecturas de software complejas. Cada vista aborda las necesidades de diferentes stakeholders, 
+                mientras que la <strong>vista de escenarios (+1)</strong> actúa como elemento unificador que 
+                <strong>coordina y valida</strong> las demás, conectando las perspectivas estáticas y dinámicas 
+                con ejemplos de uso real del sistema. Este enfoque garantiza que todos los aspectos del sistema 
+                sean comprendidos desde múltiples perspectivas complementarias.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

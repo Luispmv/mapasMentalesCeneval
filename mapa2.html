@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciclo de Vida de los Requerimientos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2.2em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .description {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+            line-height: 1.8;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cycle-title {
+            background: #e74c3c;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.4em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .cycle-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .phase-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .phase-number {
+            min-width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            flex-shrink: 0;
+        }
+
+        .phase-card {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            padding: 20px 25px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .phase-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .phase-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .phase-card p {
+            font-size: 1em;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        .arrow-connector {
+            text-align: center;
+            margin: -15px 0;
+            margin-left: 30px;
+        }
+
+        .arrow-down {
+            font-size: 2.5em;
+            color: #e74c3c;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(10px);
+            }
+        }
+
+        .cycle-info {
+            background: #ecf0f1;
+            border-left: 5px solid #3498db;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 5px;
+            color: #2c3e50;
+        }
+
+        .cycle-info h3 {
+            color: #3498db;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .cycle-info p {
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        .continuous-process {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .circular-indicator {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 3em;
+            color: #e74c3c;
+        }
+
+        /* Colores específicos para cada fase */
+        .phase-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .phase-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .phase-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .phase-4 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .phase-5 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .phase-6 { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+        .phase-7 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #2c3e50; }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.6em;
+            }
+
+            .description {
+                font-size: 1em;
+                padding: 20px;
+            }
+
+            .phase-wrapper {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .phase-card:hover {
+                transform: translateY(-5px);
+            }
+
+            .arrow-connector {
+                margin-left: 30px;
+            }
+
+            .phase-number {
+                min-width: 50px;
+                height: 50px;
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>El Ciclo de Vida de los Requerimientos</h1>
+
+        <div class="description">
+            El ciclo de vida de los requerimientos describe todas las etapas por las que pasa un requisito 
+            desde que surge una necesidad hasta que se implementa, valida, mantiene y eventualmente se retira. 
+            <strong>No es solo escribir requisitos: es un proceso continuo de gestión y evolución durante todo el proyecto.</strong>
+        </div>
+
+        <div class="cycle-title">
+            🔄 Las 7 Etapas del Ciclo de Vida
+        </div>
+
+        <div class="cycle-container">
+            <div class="phase-wrapper">
+                <div class="phase-number">1</div>
+                <div class="phase-card phase-1">
+                    <h3>Identificación</h3>
+                    <p>Reconocimiento inicial de las necesidades y problemas que deben ser resueltos. Se detectan las oportunidades de mejora y se establece el origen de los requerimientos.</p>
+                </div>
+            </div>
+
+            <div class="arrow-connector">
+                <div class="arrow-down">↓</div>
+            </div>
+
+            <div class="phase-wrapper">
+                <div class="phase-number">2</div>
+                <div class="phase-card phase-2">
+                    <h3>Elicitación</h3>
+                    <p>Proceso de recopilación de información mediante técnicas como entrevistas, talleres, observación y análisis de documentos. Se extraen los requerimientos de los stakeholders.</p>
+                </div>
+            </div>
+
+            <div class="arrow-connector">
+                <div class="arrow-down">↓</div>
+            </div>
+
+            <div class="phase-wrapper">
+                <div class="phase-number">3</div>
+                <div class="phase-card phase-3">
+                    <h3>Análisis</h3>
+                    <p>Examen detallado de los requerimientos para detectar inconsistencias, ambigüedades y conflictos. Se verifica la viabilidad, completitud y correctitud de cada requisito.</p>
+                </div>
+            </div>
+
+            <div class="arrow-connector">
+                <div class="arrow-down">↓</div>
+            </div>
+
+            <div class="phase-wrapper">
+                <div class="phase-number">4</div>
+                <div class="phase-card phase-4">
+                    <h3>Especificación</h3>
+                    <p>Documentación formal y detallada de los requerimientos utilizando lenguaje claro, modelos, diagramas y especificaciones técnicas que sirvan como referencia para el desarrollo.</p>
+                </div>
+            </div>
+
+            <div class="arrow-connector">
+                <div class="arrow-down">↓</div>
+            </div>
+
+            <div class="phase-wrapper">
+                <div class="phase-number">5</div>
+                <div class="phase-card phase-5">
+                    <h3>Validación</h3>
+                    <p>Verificación con los stakeholders de que los requerimientos especificados corresponden correctamente a sus necesidades y expectativas. Se confirma que son correctos y completos.</p>
+                </div>
+            </div>
+
+            <div class="arrow-connector">
+                <div class="arrow-down">↓</div>
+            </div>
+
+            <div class="phase-wrapper">
+                <div class="phase-number">6</div>
+                <div class="phase-card phase-6">
+                    <h3>Gestión de Cambios</h3>
+                    <p>Control y administración de las modificaciones a los requerimientos durante todo el proyecto. Incluye el análisis de impacto, aprobación y comunicación de los cambios.</p>
+                </div>
+            </div>
+
+            <div class="arrow-connector">
+                <div class="arrow-down">↓</div>
+            </div>
+
+            <div class="phase-wrapper">
+                <div class="phase-number">7</div>
+                <div class="phase-card phase-7">
+                    <h3>Implementación y Seguimiento</h3>
+                    <p>Traducción de los requerimientos en código, diseño y componentes del sistema. Se realiza seguimiento continuo para asegurar que se cumplen según lo especificado.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="continuous-process">
+            ⟲ PROCESO CONTINUO Y CÍCLICO ⟳
+        </div>
+
+        <div class="cycle-info">
+            <h3>📌 Características del Ciclo de Vida</h3>
+            <p>
+                <strong>• Es iterativo:</strong> Las etapas pueden repetirse según sea necesario.<br>
+                <strong>• Es continuo:</strong> No termina con la implementación, continúa durante el mantenimiento.<br>
+                <strong>• Es evolutivo:</strong> Los requerimientos cambian y se refinan con el tiempo.<br>
+                <strong>• Es integral:</strong> Abarca desde la concepción hasta el retiro del sistema.
+            </p>
+        </div>
+
+        <div class="circular-indicator">
+            🔄
+        </div>
+    </div>
+</body>
+</html>
